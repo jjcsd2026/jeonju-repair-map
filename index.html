@@ -201,7 +201,7 @@ h1,h2,h3,.logo,nav a,.cat span,.btn,.tag,.count b,.three b,.doit li b,.doit li e
 <div class="zoom"><button id="zin" aria-label="확대">+</button><button id="zout" aria-label="축소">−</button><button id="zall" aria-label="전체 보기">전체</button></div>
 <div class="pop" id="pop" aria-live="polite"></div>
 </div>
-<section><p class="price">수리비는 물건과 고장 상태에 따라 달라서 따로 적지 않았어요. 가게에 전화로 문의해 주세요.</p><div id="list"></div><p class="note" style="margin-top:16px">수리 품목과 영업시간은 바뀔 수 있으니 방문 전에 꼭 전화로 확인해 주세요.</p></section>
+<section><p class="price">수리비는 매장에 문의 바랍니다.</p><div id="list"></div><p class="note" style="margin-top:16px">수리 품목과 영업시간은 바뀔 수 있으니 방문 전에 꼭 전화로 확인해 주세요.</p></section>
 </div></main>
 </div>
 
@@ -386,7 +386,7 @@ function render(){const vis=S.filter(match);$('ftn').textContent=S.length;
   +'<div class="head"><i>'+ic(s.cat)+'</i><div><span class="tag">'+esc(s.cat)+'</span><h2>'+esc(s.name)+'</h2></div><span class="chev" aria-hidden="true"></span></div>'
   +'<ul>'+s.items.map(line).join('')+'</ul>'
   +'<div class="det"><dl>'+(s.addr?'<dt>주소</dt><dd>'+esc(s.addr)+'</dd>':'')+'<dt>영업시간</dt><dd><ul>'+s.hours.map(line).join('')+'</ul></dd>'
-  +'<dt>연락처</dt><dd>'+s.phones.map(esc).join('<br>')+(s.links.length?'<br>'+s.links.map(esc).join('<br>'):'')+'</dd><dt>수리비</dt><dd class="ask">품목마다 달라요. 업체에 문의해 주세요.</dd>'
+  +'<dt>연락처</dt><dd>'+s.phones.map(esc).join('<br>')+(s.links.length?'<br>'+s.links.map(esc).join('<br>'):'')+'</dd><dt>수리비</dt><dd class="ask">매장에 문의 바랍니다.</dd>'
   +(s.etc.length?'<dt>기타</dt><dd><ul>'+s.etc.map(line).join('')+'</ul></dd>':'')+'</dl>'
   +'<div class="acts">'+(s.phones[0]?'<a class="btn pri" href="'+tel(s.phones[0])+'">전화하기</a>':'')
   +'<button class="btn" data-show="'+s.id+'">지도에서 보기</button>'
