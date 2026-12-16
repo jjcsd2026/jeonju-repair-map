@@ -89,6 +89,16 @@ main.grid .wrap{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr)
 .card ul{margin:10px 0 0;padding:0;list-style:none}
 .card li{padding:1px 0}
 .note{color:var(--sub);font-size:14px}
+.price{margin:0 0 12px;padding:12px 16px;border-radius:14px;background:var(--pale);font-size:14.5px;color:var(--ink)}
+dd.ask{color:var(--sub)}
+.chev{display:none}
+@media(max-width:760px){.card{padding:14px 16px}.card h2{font-size:18px}.card ul{margin-top:8px;font-size:15px}
+ .head{align-items:center}.chev{display:block;margin-left:auto;width:28px;height:28px;flex:none;border-radius:50%;background:var(--soft);position:relative}
+ .chev::after{content:"";position:absolute;left:10px;top:8px;width:7px;height:7px;border-right:2px solid var(--sub);border-bottom:2px solid var(--sub);transform:rotate(45deg);transition:transform .2s}
+ .card.open .chev::after{transform:rotate(-135deg);top:11px}
+ .card:not(.open) .det{display:none}
+ .card:not(.open) li.note{display:none}.head i{width:36px;height:36px}
+ #list{display:grid;gap:10px}}
 .note::before{content:"· "}
 dl{display:grid;grid-template-columns:4.6em minmax(0,1fr);gap:4px 12px;margin:12px 0 0;font-size:15px}
 dt{color:var(--sub);font-weight:600}
@@ -191,7 +201,7 @@ h1,h2,h3,.logo,nav a,.cat span,.btn,.tag,.count b,.three b,.doit li b,.doit li e
 <div class="zoom"><button id="zin" aria-label="확대">+</button><button id="zout" aria-label="축소">−</button><button id="zall" aria-label="전체 보기">전체</button></div>
 <div class="pop" id="pop" aria-live="polite"></div>
 </div>
-<section><div id="list"></div><p class="note" style="margin-top:16px">수리 품목과 영업시간은 바뀔 수 있으니 방문 전에 꼭 전화로 확인해 주세요.</p></section>
+<section><p class="price">수리비는 물건과 고장 상태에 따라 달라서 따로 적지 않았어요. 가게에 전화로 문의해 주세요.</p><div id="list"></div><p class="note" style="margin-top:16px">수리 품목과 영업시간은 바뀔 수 있으니 방문 전에 꼭 전화로 확인해 주세요.</p></section>
 </div></main>
 </div>
 
@@ -373,15 +383,15 @@ function match(s){return(cat==='전체'||s.cat===cat)&&(!q||q.split(/\s+/).every
 function render(){const vis=S.filter(match);$('ftn').textContent=S.length;
  $('count').innerHTML='<b>'+vis.length+'곳</b> '+(cat!=='전체'?esc(cat):'전체')+(q?' · “'+esc(q)+'”':'');
  $('list').innerHTML=vis.length?vis.map(s=>'<article class="card'+(s.id===sel?' on':'')+'" id="c'+s.id+'" data-id="'+s.id+'" style="--c:'+COL[s.cat]+';--c2:'+COL2[s.cat]+'" tabindex="0">'
-  +'<div class="head"><i>'+ic(s.cat)+'</i><div><span class="tag">'+esc(s.cat)+'</span><h2>'+esc(s.name)+'</h2></div></div>'
+  +'<div class="head"><i>'+ic(s.cat)+'</i><div><span class="tag">'+esc(s.cat)+'</span><h2>'+esc(s.name)+'</h2></div><span class="chev" aria-hidden="true"></span></div>'
   +'<ul>'+s.items.map(line).join('')+'</ul>'
-  +'<dl>'+(s.addr?'<dt>주소</dt><dd>'+esc(s.addr)+'</dd>':'')+'<dt>영업시간</dt><dd><ul>'+s.hours.map(line).join('')+'</ul></dd>'
-  +'<dt>연락처</dt><dd>'+s.phones.map(esc).join('<br>')+(s.links.length?'<br>'+s.links.map(esc).join('<br>'):'')+'</dd>'
+  +'<div class="det"><dl>'+(s.addr?'<dt>주소</dt><dd>'+esc(s.addr)+'</dd>':'')+'<dt>영업시간</dt><dd><ul>'+s.hours.map(line).join('')+'</ul></dd>'
+  +'<dt>연락처</dt><dd>'+s.phones.map(esc).join('<br>')+(s.links.length?'<br>'+s.links.map(esc).join('<br>'):'')+'</dd><dt>수리비</dt><dd class="ask">품목마다 달라요. 업체에 문의해 주세요.</dd>'
   +(s.etc.length?'<dt>기타</dt><dd><ul>'+s.etc.map(line).join('')+'</ul></dd>':'')+'</dl>'
   +'<div class="acts">'+(s.phones[0]?'<a class="btn pri" href="'+tel(s.phones[0])+'">전화하기</a>':'')
   +'<button class="btn" data-show="'+s.id+'">지도에서 보기</button>'
   +'<button class="btn" data-fix="'+s.id+'">정보 수정하기</button></div>'
-  +'<div class="apps"><a href="'+esc(naver(s))+'" target="_blank" rel="noopener"><b class="nv"></b>네이버지도</a><a href="'+esc(kakao(s))+'" target="_blank" rel="noopener"><b class="kk"></b>카카오맵</a><a href="'+esc(gmap(s))+'" target="_blank" rel="noopener"><b class="gg"><svg viewBox="0 0 92.3 132.3" aria-hidden="true"><path fill="#1a73e8" d="M60.2 2.2C55.8.8 51 0 46.1 0 32 0 19.3 6.4 10.8 16.5l21.8 18.3L60.2 2.2z"/><path fill="#ea4335" d="M10.8 16.5C4.1 24.5 0 34.9 0 46.1c0 8.7 1.7 15.7 4.6 22l28-33.3-21.8-18.3z"/><path fill="#4285f4" d="M46.2 28.5c9.8 0 17.7 7.9 17.7 17.7 0 4.3-1.6 8.3-4.2 11.4 0 0 13.9-16.6 27.5-32.7-5.6-10.8-15.3-19-27-22.7L32.6 34.8c3.3-3.8 8.1-6.3 13.6-6.3"/><path fill="#fbbc04" d="M46.2 63.8c-9.8 0-17.7-7.9-17.7-17.7 0-4.3 1.5-8.3 4.1-11.3l-28 33.3c4.8 10.6 12.8 19.2 21 29.9l34.1-40.5c-3.3 3.9-8.1 6.3-13.5 6.3"/><path fill="#34a853" d="M59.1 109.2c15.4-24.1 33.3-35 33.3-63 0-7.7-1.9-14.9-5.2-21.3L25.6 98c2.6 3.4 5.3 7.3 7.9 11.3 9.4 14.5 6.8 23.1 12.8 23.1s3.4-8.7 12.8-23.2"/></svg></b>구글맵</a></div></article>').join('')
+  +'<div class="apps"><a href="'+esc(naver(s))+'" target="_blank" rel="noopener"><b class="nv"></b>네이버지도</a><a href="'+esc(kakao(s))+'" target="_blank" rel="noopener"><b class="kk"></b>카카오맵</a><a href="'+esc(gmap(s))+'" target="_blank" rel="noopener"><b class="gg"><svg viewBox="0 0 92.3 132.3" aria-hidden="true"><path fill="#1a73e8" d="M60.2 2.2C55.8.8 51 0 46.1 0 32 0 19.3 6.4 10.8 16.5l21.8 18.3L60.2 2.2z"/><path fill="#ea4335" d="M10.8 16.5C4.1 24.5 0 34.9 0 46.1c0 8.7 1.7 15.7 4.6 22l28-33.3-21.8-18.3z"/><path fill="#4285f4" d="M46.2 28.5c9.8 0 17.7 7.9 17.7 17.7 0 4.3-1.6 8.3-4.2 11.4 0 0 13.9-16.6 27.5-32.7-5.6-10.8-15.3-19-27-22.7L32.6 34.8c3.3-3.8 8.1-6.3 13.6-6.3"/><path fill="#fbbc04" d="M46.2 63.8c-9.8 0-17.7-7.9-17.7-17.7 0-4.3 1.5-8.3 4.1-11.3l-28 33.3c4.8 10.6 12.8 19.2 21 29.9l34.1-40.5c-3.3 3.9-8.1 6.3-13.5 6.3"/><path fill="#34a853" d="M59.1 109.2c15.4-24.1 33.3-35 33.3-63 0-7.7-1.9-14.9-5.2-21.3L25.6 98c2.6 3.4 5.3 7.3 7.9 11.3 9.4 14.5 6.8 23.1 12.8 23.1s3.4-8.7 12.8-23.2"/></svg></b>구글맵</a></div></div></article>').join('')
   :'<div class="empty">조건에 맞는 곳이 없어요.<br>다른 단어로 검색하거나 ‘전체 보기’를 눌러 보세요.</div>';
  const ids=new Set(vis.map(s=>s.id));pins.forEach(c=>c.classList.toggle('dim',!ids.has(+c.dataset.id)));
  if(sel!=null&&!ids.has(sel))select(null);
@@ -395,10 +405,12 @@ function select(id){sel=id;pins.forEach(c=>c.classList.toggle('on',+c.dataset.id
  if(id!=null){const c=svg.querySelector('circle[data-id="'+id+'"]');const ic=c.nextElementSibling;c.parentNode.insertBefore(c,$('lab'));if(ic&&ic.classList.contains('pic'))c.parentNode.insertBefore(ic,$('lab'))}
  document.querySelectorAll('.card').forEach(c=>c.classList.toggle('on',+c.dataset.id===id));
  pop();draw()}
-$('pop').addEventListener('click',e=>{if(e.target.closest('.x'))select(null);const g=e.target.closest('[data-go]');if(g){if(!$('c'+g.dataset.go)){cat='전체';q='';$('q').value='';cats();render()}const el=$('c'+g.dataset.go);el.scrollIntoView({behavior:'smooth',block:'start'});el.focus({preventScroll:true})}});
+$('pop').addEventListener('click',e=>{if(e.target.closest('.x'))select(null);const g=e.target.closest('[data-go]');if(g){if(!$('c'+g.dataset.go)){cat='전체';q='';$('q').value='';cats();render()}const el=$('c'+g.dataset.go);el.classList.add('open');el.scrollIntoView({behavior:'smooth',block:'start'});el.focus({preventScroll:true})}});
+const MOB=matchMedia('(max-width:760px)');
 $('list').addEventListener('click',e=>{if(e.target.closest('a'))return;
  const fx=e.target.closest('[data-fix]');if(fx){const s=S[+fx.dataset.fix];document.querySelector('input[name=kind][value="기존 정보 수정"]').checked=true;$('t-name').value=s.name;link();location.hash='report';return}
  const sh=e.target.closest('[data-show]');const card=e.target.closest('.card');if(!card)return;const id=+card.dataset.id;
+ if(MOB.matches&&!e.target.closest('button,.det')){card.classList.toggle('open');card.setAttribute('aria-expanded',card.classList.contains('open'))}
  select(id);if(sh&&V){const s=S[id];V.cx=s.x;V.cy=s.y;V.w=Math.min(V.w,14);draw();document.querySelector('.mapbox').scrollIntoView({behavior:'smooth',block:'center'})}});
 $('list').addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.classList.contains('card'))select(+e.target.dataset.id)});
 $('q').addEventListener('input',e=>{q=e.target.value.trim().toLowerCase();render()});
